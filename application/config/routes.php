@@ -49,6 +49,85 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | Examples:	my-controller/index	-> my_controller/index
 |		my-controller/my-method	-> my_controller/my_method
 */
-$route['default_controller'] = 'welcome';
+$route['default_controller'] = 'auth';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
+
+// Auth routes
+$route['login'] = 'auth/login';
+$route['logout'] = 'auth/logout';
+$route['setup-db'] = 'auth/setup_db';
+
+// Dashboard
+$route['dashboard'] = 'dashboard';
+
+// Leads
+$route['leads'] = 'leads';
+$route['leads/pipeline'] = 'leads/pipeline';
+$route['leads/create'] = 'leads/create';
+$route['leads/edit/(:num)'] = 'leads/edit/$1';
+$route['leads/view/(:num)'] = 'leads/view/$1';
+$route['leads/delete/(:num)'] = 'leads/delete/$1';
+$route['leads/convert/(:num)'] = 'leads/convert/$1';
+$route['leads/update_status'] = 'leads/update_status';
+
+// Clients
+$route['clients'] = 'clients';
+$route['clients/create'] = 'clients/create';
+$route['clients/edit/(:num)'] = 'clients/edit/$1';
+$route['clients/view/(:num)'] = 'clients/view/$1';
+$route['clients/delete/(:num)'] = 'clients/delete/$1';
+
+// Deals
+$route['deals'] = 'deals';
+$route['deals/create'] = 'deals/create';
+$route['deals/edit/(:num)'] = 'deals/edit/$1';
+$route['deals/delete/(:num)'] = 'deals/delete/$1';
+$route['deals/update_stage'] = 'deals/update_stage';
+
+// Projects
+$route['projects'] = 'projects';
+$route['projects/create'] = 'projects/create';
+$route['projects/edit/(:num)'] = 'projects/edit/$1';
+$route['projects/view/(:num)'] = 'projects/view/$1';
+$route['projects/delete/(:num)'] = 'projects/delete/$1';
+
+// Tasks
+$route['tasks'] = 'tasks';
+$route['tasks/board'] = 'tasks/board';
+$route['tasks/create'] = 'tasks/create';
+$route['tasks/edit/(:num)'] = 'tasks/edit/$1';
+$route['tasks/delete/(:num)'] = 'tasks/delete/$1';
+$route['tasks/update_status'] = 'tasks/update_status';
+
+// Invoices
+$route['invoices'] = 'invoices';
+$route['invoices/create'] = 'invoices/create';
+$route['invoices/edit/(:num)'] = 'invoices/edit/$1';
+$route['invoices/view/(:num)'] = 'invoices/view/$1';
+$route['invoices/delete/(:num)'] = 'invoices/delete/$1';
+$route['invoices/add_payment/(:num)'] = 'invoices/add_payment/$1';
+$route['invoices/print_invoice/(:num)'] = 'invoices/print_invoice/$1';
+
+// Passwords
+$route['passwords'] = 'passwords';
+$route['passwords/create'] = 'passwords/create';
+$route['passwords/edit/(:num)'] = 'passwords/edit/$1';
+$route['passwords/delete/(:num)'] = 'passwords/delete/$1';
+$route['passwords/decrypt/(:num)'] = 'passwords/decrypt/$1';
+
+// Reports
+$route['reports'] = 'reports';
+
+// Users
+$route['users'] = 'users';
+$route['users/create'] = 'users/create';
+$route['users/edit/(:num)'] = 'users/edit/$1';
+$route['users/delete/(:num)'] = 'users/delete/$1';
+
+// API routes for AJAX
+$route['api/leads/(:any)'] = 'api/leads/$1';
+$route['api/deals/(:any)'] = 'api/deals/$1';
+$route['api/search'] = 'api/search';
+$route['api/notifications'] = 'api/notifications';
+$route['api/dashboard_stats'] = 'api/dashboard_stats';
