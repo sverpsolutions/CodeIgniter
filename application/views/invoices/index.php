@@ -10,9 +10,9 @@
         <div class="overflow-x-auto"><table class="w-full">
         <thead><tr class="border-b border-gray-100 dark:border-dark-700">
             <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Invoice #</th>
-            <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Client</th>
-            <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Date</th>
-            <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Due</th>
+            <th class="hidden sm:table-cell text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Client</th>
+            <th class="hidden md:table-cell text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Date</th>
+            <th class="hidden md:table-cell text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Due</th>
             <th class="text-right px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Total</th>
             <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Status</th>
             <th class="text-right px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Actions</th>
@@ -22,10 +22,13 @@
             $isc = ['draft'=>'bg-gray-100 text-gray-700','sent'=>'bg-blue-100 text-blue-700','paid'=>'bg-green-100 text-green-700','partially_paid'=>'bg-yellow-100 text-yellow-700','overdue'=>'bg-red-100 text-red-700','cancelled'=>'bg-red-100 text-red-600'];
             ?>
             <tr class="hover:bg-gray-50 dark:hover:bg-dark-700/50 transition-colors">
-                <td class="px-5 py-3.5"><a href="<?= base_url('invoices/view/'.$inv->id) ?>" class="text-sm font-medium text-indigo-600 hover:text-indigo-800"><?= html_escape($inv->invoice_number) ?></a></td>
-                <td class="px-5 py-3.5 text-sm text-gray-600 dark:text-gray-400"><?= html_escape($inv->client_name ?: '-') ?></td>
-                <td class="px-5 py-3.5 text-sm text-gray-600 dark:text-gray-400"><?= date('M d, Y', strtotime($inv->issue_date)) ?></td>
-                <td class="px-5 py-3.5 text-sm text-gray-600 dark:text-gray-400"><?= date('M d, Y', strtotime($inv->due_date)) ?></td>
+                <td class="px-5 py-3.5">
+                    <a href="<?= base_url('invoices/view/'.$inv->id) ?>" class="text-sm font-medium text-indigo-600 hover:text-indigo-800"><?= html_escape($inv->invoice_number) ?></a>
+                    <p class="sm:hidden text-xs text-gray-500 mt-0.5"><?= html_escape($inv->client_name ?: '-') ?></p>
+                </td>
+                <td class="hidden sm:table-cell px-5 py-3.5 text-sm text-gray-600 dark:text-gray-400"><?= html_escape($inv->client_name ?: '-') ?></td>
+                <td class="hidden md:table-cell px-5 py-3.5 text-sm text-gray-600 dark:text-gray-400"><?= date('M d, Y', strtotime($inv->issue_date)) ?></td>
+                <td class="hidden md:table-cell px-5 py-3.5 text-sm text-gray-600 dark:text-gray-400"><?= date('M d, Y', strtotime($inv->due_date)) ?></td>
                 <td class="px-5 py-3.5 text-sm font-medium text-gray-900 dark:text-white text-right">₹<?= number_format($inv->total, 2) ?></td>
                 <td class="px-5 py-3.5"><span class="inline-flex px-2.5 py-0.5 rounded-lg text-[11px] font-semibold <?= $isc[$inv->status] ?? '' ?>"><?= ucwords(str_replace('_',' ',$inv->status)) ?></span></td>
                 <td class="px-5 py-3.5 text-right">

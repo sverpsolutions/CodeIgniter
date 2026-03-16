@@ -44,10 +44,10 @@
     <!-- Lead Status Table -->
     <div class="bg-white dark:bg-dark-800 rounded-2xl border border-gray-100 dark:border-dark-700 overflow-hidden">
         <div class="p-5 border-b border-gray-100 dark:border-dark-700"><h3 class="text-sm font-semibold text-gray-900 dark:text-white">Lead Conversion Metrics</h3></div>
-        <div class="overflow-x-auto"><table class="w-full"><thead><tr class="border-b border-gray-100 dark:border-dark-700"><th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Status</th><th class="text-right px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Count</th><th class="text-right px-5 py-3 text-xs font-semibold text-gray-500 uppercase">% of Total</th></tr></thead>
+        <div class="overflow-x-auto"><table class="w-full"><thead><tr class="border-b border-gray-100 dark:border-dark-700"><th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Status</th><th class="text-right px-5 py-3 text-xs font-semibold text-gray-500 uppercase">Count</th><th class="hidden sm:table-cell text-right px-5 py-3 text-xs font-semibold text-gray-500 uppercase">% of Total</th></tr></thead>
         <tbody class="divide-y divide-gray-50 dark:divide-dark-700">
             <?php if (!empty($lead_statuses)): foreach ($lead_statuses as $ls): ?>
-            <tr class="hover:bg-gray-50 dark:hover:bg-dark-700/50"><td class="px-5 py-3 text-sm font-medium"><?= ucwords(str_replace('_',' ',$ls->status)) ?></td><td class="px-5 py-3 text-sm text-right"><?= $ls->count ?></td><td class="px-5 py-3 text-sm text-right"><?= $total_leads > 0 ? round(($ls->count/$total_leads)*100,1) : 0 ?>%</td></tr>
+            <tr class="hover:bg-gray-50 dark:hover:bg-dark-700/50"><td class="px-5 py-3 text-sm font-medium"><?= ucwords(str_replace('_',' ',$ls->status)) ?></td><td class="px-5 py-3 text-sm text-right"><?= $ls->count ?></td><td class="hidden sm:table-cell px-5 py-3 text-sm text-right"><?= $total_leads > 0 ? round(($ls->count/$total_leads)*100,1) : 0 ?>%</td></tr>
             <?php endforeach; endif; ?>
         </tbody></table></div>
     </div>

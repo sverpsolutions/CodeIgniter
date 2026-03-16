@@ -1,6 +1,6 @@
 <!-- Task Kanban Board -->
 <div class="space-y-6 animate-slide-in">
-    <div class="flex items-center justify-between">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div><h1 class="text-2xl font-bold text-gray-900 dark:text-white">Task Board</h1><p class="text-sm text-gray-500 mt-1">Drag tasks between columns</p></div>
         <div class="flex gap-2">
             <a href="<?= base_url('tasks') ?>" class="px-4 py-2 bg-white dark:bg-dark-800 border border-gray-200 dark:border-dark-600 text-sm rounded-xl hover:bg-gray-50 transition-all">List View</a>

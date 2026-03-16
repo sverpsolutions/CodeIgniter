@@ -35,7 +35,7 @@
             </div>
             <div>
                 <label class="block text-xs font-medium text-gray-500 mb-1">Search</label>
-                <input type="text" name="search" value="<?= isset($filters['search']) ? html_escape($filters['search']) : '' ?>" placeholder="Search leads..." class="px-3 py-2 bg-gray-50 dark:bg-dark-900 border border-gray-200 dark:border-dark-600 rounded-lg text-sm w-48">
+                <input type="text" name="search" value="<?= isset($filters['search']) ? html_escape($filters['search']) : '' ?>" placeholder="Search leads..." class="px-3 py-2 bg-gray-50 dark:bg-dark-900 border border-gray-200 dark:border-dark-600 rounded-lg text-sm w-full sm:w-48">
             </div>
             <button type="submit" class="px-4 py-2 bg-indigo-500 text-white text-sm rounded-lg hover:bg-indigo-600 transition-colors">Filter</button>
             <a href="<?= base_url('leads') ?>" class="px-4 py-2 text-gray-500 text-sm hover:text-gray-700 transition-colors">Reset</a>
@@ -49,11 +49,11 @@
                 <thead>
                     <tr class="border-b border-gray-100 dark:border-dark-700">
                         <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Name</th>
-                        <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Company</th>
-                        <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Email</th>
-                        <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Source</th>
+                        <th class="hidden sm:table-cell text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Company</th>
+                        <th class="hidden md:table-cell text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Email</th>
+                        <th class="hidden lg:table-cell text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Source</th>
                         <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
-                        <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Owner</th>
+                        <th class="hidden md:table-cell text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Owner</th>
                         <th class="text-right px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Actions</th>
                     </tr>
                 </thead>
@@ -62,17 +62,18 @@
                     <tr class="hover:bg-gray-50 dark:hover:bg-dark-700/50 transition-colors">
                         <td class="px-5 py-3.5">
                             <a href="<?= base_url('leads/view/'.$lead->id) ?>" class="text-sm font-medium text-gray-900 dark:text-white hover:text-indigo-500"><?= html_escape($lead->name) ?></a>
+                            <p class="sm:hidden text-xs text-gray-500 mt-0.5"><?= html_escape($lead->company) ?></p>
                         </td>
-                        <td class="px-5 py-3.5 text-sm text-gray-600 dark:text-gray-400"><?= html_escape($lead->company) ?></td>
-                        <td class="px-5 py-3.5 text-sm text-gray-600 dark:text-gray-400"><?= html_escape($lead->email) ?></td>
-                        <td class="px-5 py-3.5 text-sm text-gray-600 dark:text-gray-400"><?= html_escape($lead->source) ?></td>
+                        <td class="hidden sm:table-cell px-5 py-3.5 text-sm text-gray-600 dark:text-gray-400"><?= html_escape($lead->company) ?></td>
+                        <td class="hidden md:table-cell px-5 py-3.5 text-sm text-gray-600 dark:text-gray-400"><?= html_escape($lead->email) ?></td>
+                        <td class="hidden lg:table-cell px-5 py-3.5 text-sm text-gray-600 dark:text-gray-400"><?= html_escape($lead->source) ?></td>
                         <td class="px-5 py-3.5">
                             <?php
                             $sc = ['new'=>'bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-400','contacted'=>'bg-yellow-100 text-yellow-700 dark:bg-yellow-500/20 dark:text-yellow-400','qualified'=>'bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-400','proposal_sent'=>'bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-400','won'=>'bg-green-100 text-green-700 dark:bg-green-500/20 dark:text-green-400','lost'=>'bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-400'];
                             ?>
                             <span class="inline-flex px-2.5 py-0.5 rounded-lg text-[11px] font-semibold <?= $sc[$lead->status] ?? '' ?>"><?= ucwords(str_replace('_',' ',$lead->status)) ?></span>
                         </td>
-                        <td class="px-5 py-3.5 text-sm text-gray-600 dark:text-gray-400"><?= html_escape($lead->owner_name ?? '-') ?></td>
+                        <td class="hidden md:table-cell px-5 py-3.5 text-sm text-gray-600 dark:text-gray-400"><?= html_escape($lead->owner_name ?? '-') ?></td>
                         <td class="px-5 py-3.5 text-right">
                             <div class="flex items-center justify-end gap-1">
                                 <a href="<?= base_url('leads/edit/'.$lead->id) ?>" class="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-600 text-gray-400 hover:text-indigo-500 transition-colors" title="Edit">
